@@ -1,0 +1,14 @@
+# Sauvegardes de base de données (peuvent contenir des données)
+*.sql
+!database.sql
+
+# Fichiers temporaires et copies
+*.log
+*.bak
+*.tmp
+*.zip
+
+# Fichiers système et éditeur
+Thumbs.db
+.DS_Store
+.vscode/

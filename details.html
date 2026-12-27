@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymApp - Étape 2 : Physique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Étape 2/2</h1>
+        <p class="subtitle">Complète ton profil physique</p>
+
+        <form action="traitement.php" method="POST">
+            <!-- Champs cachés pour transmettre les infos de l'étape 1 à traitement.php -->
+            <input type="hidden" name="nom" id="h_nom">
+            <input type="hidden" name="prenom" id="h_prenom">
+            <input type="hidden" name="email" id="h_email">
+            <input type="hidden" name="date_naissance" id="h_date_naissance">
+            <label for="mot_de_passe">Mot de passe :</label>
+            <input type="password" id="mot_de_passe" name="mot_de_passe" autocomplete="new-password" required>
+
+            <label for="taille">Taille (cm) :</label>
+            <input type="number" id="taille" name="taille" min="50" max="260" placeholder="Ex: 170" required>
+
+            <label for="poids">Poids (kg) :</label>
+            <input type="number" id="poids" name="poids" step="0.1" min="20" max="400" placeholder="Ex: 65.5" required>
+
+            <label for="genre">Genre :</label>
+            <select id="genre" name="genre" required>
+                <option value="M">Homme</option>
+                <option value="F">Femme</option>
+            </select>
+
+            <button type="submit" class="btn-submit">S'inscrire </button>
+
+            <a href="index.html" style="color: #94a3b8; display: block; text-align: center; margin-top: 15px; text-decoration: none;">
+                Retour
+            </a>
+        </form>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById('h_nom').value = params.get('nom') || '';
+        document.getElementById('h_prenom').value = params.get('prenom') || '';
+        document.getElementById('h_email').value = params.get('email') || '';
+        document.getElementById('h_date_naissance').value = params.get('date_naissance') || '';
+        localStorage.removeItem('gymapp_temp_pwd');
+    </script>
+</body>
+</html>
